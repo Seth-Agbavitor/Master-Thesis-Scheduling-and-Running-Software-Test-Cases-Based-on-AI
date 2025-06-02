@@ -42,7 +42,7 @@ def upload_test_results_to_cosmos(test_run_id, response_json):
 
 # Azure DevOps Configuration
 AZURE_ORG = "sethagbavitor3"
-PROJECT = "RobotArmSimulator"  
+PROJECT = "RobotArmSimulator" 
 PAT = "BwwJZZtKkKMGqjhcPzcIeIorM07pB2JJx4q2n5BvNB72CubolIFSJQQJ99BEACAAAAAAAAAAAAASAZDO2Ez7"  
 TEST_PLAN_ID = 1                      # Test Plan ID
 TEST_PLAN_NAME = "RoboTestPlan"         # Test Plan Name
@@ -412,7 +412,7 @@ def monitor_release_and_tests(release_id, test_run_id, test_points):
     print(f"Release Pipeline ({release_id}) API: {release_url}")
     print(f"Test Run ({test_run_id}) API: {test_run_url}")
     
-    timeout = timedelta(minutes=10)
+    timeout = timedelta(minutes=15)
     start_time = datetime.now()
     completed_stages = set()
     test_run_completed = False
@@ -456,7 +456,7 @@ def monitor_release_and_tests(release_id, test_run_id, test_points):
             print("⚠ Timeout reached! Some stages or tests are still running.")
             break
 
-        time.sleep(20)
+        time.sleep(10)
 
     return result_json
 
@@ -485,7 +485,7 @@ def fetch_test_run_results(test_run_id, test_points):
             print(f"Test Case ID: {test_case_id}; Point ID: {test_point_id}; Name: {test_case_name}, Assigned Agents: {agents_str}")
             print(f"     → Status: {outcome.upper()}, Executed on: {agent_name}, Execution Time: {execution_time:.2f} sec")
         print("✔ Test Run Results Fetched Successfully!")
-        #upload_test_results_to_cosmos(test_run_id, response_json)
+        upload_test_results_to_cosmos(test_run_id, response_json)
         return response_json
     else:
         print(f"❌ Failed to fetch test results. Status Code: {response.status_code}")
